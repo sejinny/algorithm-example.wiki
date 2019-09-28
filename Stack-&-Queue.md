@@ -404,4 +404,4 @@ Max heap에서
 INSERT : complete binary tree맨 마지막 노드에 새로운 데이터가 추가 되고 Max heapify 
 EXTRACT_MAX() : Max heap의 최대 값인 root값을 삭제하고 반환하고 Max heapify 해줌
 
-# Extract_Max()
+class를 sorting하기 위해서
