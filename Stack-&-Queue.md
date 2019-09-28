@@ -433,3 +433,77 @@ public class priority_queue_ex {
 
 ```
 
+```
+import java.util.PriorityQueue;
+
+public class priority_queue_ex2 {
+
+    public static void main(String[] args) {
+        PriorityQueue<Vehicle> pQueue = new PriorityQueue<Vehicle>();
+
+        pQueue.offer(new Vehicle("대중교통", 70));
+        pQueue.offer(new Vehicle("자가용", 45));
+        pQueue.offer(new Vehicle("도보", 400));
+        pQueue.offer(new Vehicle("자전거", 125));
+
+        while(!pQueue.isEmpty()) {
+            Vehicle v = pQueue.poll();
+            System.out.println(v.getName() + " 시간 :" + v.getTime());
+        }
+    }
+
+}
+//class 만들기
+class Vehicle implements Comparable<Vehicle>{
+    private String name;
+    private int time;
+
+    public Vehicle(String name, int time) {
+        this.name = name;
+        this.time = time;
+    }
+    public String getName() {
+        return this.name;
+    }
+    public int getTime() {
+        return this.time;
+    }
+
+    @Override
+    public int compareTo(Vehicle target) {
+        // 자신의 값이 작으면 -1
+        // 자신의 값과 같으면 0
+        // 자신보다 값이 크면 1
+        if(this.time < target.getTime()) return -1;
+        else if(this.time > target.getTime()) return 1;
+        return 0;
+    }
+}
+```
+
+# Double-Ended Queue
+: Queue + Stack 의 구조 즉, 양쪽 끝에서 삽입 삭제 모두 가능 -> 스택 및 큐 로 사용가능
+앞| offerFirst(앞에서 저장) pollFirst(앞에서 삭제)
+뒤| offerLast(끝에서 저장) pollLast(끝에서 삭제)
+> Deque<Integer> deque1 = new LinkedList<>();
+> Deque<Integer> deque2 = new ArrayDeque<>();
+* add(addLast) :rear 부분에 추가
+* addFirst(push) : front 부분에 추가
+* peek : front 값을 반환, 비어있음 null
+
+```
+import java.util.ArrayDeque;
+import java.util.Deque;
+import java.util.LinkedList;
+
+public class deque_ex {
+    public static void main(String[] args) {
+        Deque<Integer> deque1 =new ArrayDeque<>();
+        Deque<Double> deque2 =new LinkedList<>();
+    }
+}
+
+//출처: https://eskeptor.tistory.com/98 [Hello World]
+```
+
+
